@@ -13,8 +13,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     arp-scan \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install -j$(nproc) gd mysqli zip \
-    && docker-php-ext-enable gd mysqli zip \
+    && docker-php-ext-install -j$(nproc) gd mysqli zip sockets \
+    && docker-php-ext-enable gd mysqli zip sockets \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Instalamos el CLIENTE de Docker (Docker CLI) desde el binario estático

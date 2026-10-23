@@ -11,16 +11,18 @@ El sistema está diseñado para ofrecer un entorno de desarrollo robusto, versio
 - **Dashboard Unificado:** Explorador, gestor de archivos y `phpinfo` integrados en `index.php`.
 - **Interfaz Moderna:** Potenciado con **Bootstrap 5.3** y soporte nativo para **Modo Oscuro**.
 - **Gestión de Archivos Pro:** Soporte para subida masiva de archivos y **carpetas completas** (preservando la estructura).
+- **Automatización de Mantenimiento:** Script integrado para actualización integral de contenedores e imágenes.
 
 ## 2. 🛠️ Tecnologías Principales
 | Componente | Versión / Detalle | Descripción |
 | :--- | :--- | :--- |
 | 🐳 **Docker** | Compose V2 | Orquestación completa de contenedores. |
-| 🐘 **PHP** | 8.4 (Apache) | Con extensiones `mysqli`, `gd` y `zip`. |
+| 🐘 **PHP** | 8.4 (Apache) | Con extensiones `mysqli`, `gd`, `zip` y `sockets`. |
 | 🗄️ **MariaDB** | 10.11 LTS | Base de datos relacional persistente (aislada del host). |
 | 🚀 **Apache** | 2.4 | Configurado con `ssl`, `rewrite` y `headers`. |
 | 🛡️ **Docker CLI** | v27.3.1 | Acceso al socket del host desde el contenedor. |
 | 📡 **Redes** | arp-scan | Escaneo de dispositivos en la red local. |
+| ⚡ **Scripts** | Bash | Automatización de ciclo de vida y actualización con `actualizar-compose.sh`. |
 
 ## 3. ⚙️ Comandos de Ejecución
 Gestión del ciclo de vida de los contenedores mediante Docker Compose:
@@ -33,6 +35,11 @@ docker compose up -d
 ### Detener el entorno:
 ```bash
 docker compose down
+```
+
+### Actualización automatizada completa:
+```bash
+./actualizar-compose.sh
 ```
 
 ### Ver logs en tiempo real:
@@ -53,8 +60,9 @@ docker compose logs -f
 > **Nota:** El dominio comodín configurado internamente es `*.webserver.docker`.
 
 ## 5. 📂 Estructura del Proyecto
-| Directorio | Descripción |
+| Directorio / Archivo | Descripción |
 | :--- | :--- |
+| `actualizar-compose.sh` | Script bash para parada, descarga, compilación y recreación de contenedores. |
 | `www_data/` | Directorio raíz del servidor web (`/var/www/html`). Código fuente. |
 | `apache_data/` | Configuraciones completas de Apache (sitios, módulos, logs, SSL). |
 | `php_data/` | Archivo `php.ini` para ajustes de configuración de PHP. |
