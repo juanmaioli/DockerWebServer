@@ -23,8 +23,8 @@ services:
         limits:
           cpus: '0.50'
           memory: 1G
-#    ports:
-#      - "3306:3306"
+    ports:
+      - "3306:3306"
   webserver:
     build:
       context: .
@@ -46,6 +46,7 @@ services:
       - ./apache_data/apache2.conf:/etc/apache2/apache2.conf
       - ./php_data/php.ini:/usr/local/etc/php/php.ini
       - /var/run/docker.sock:/var/run/docker.sock
+      - /home/juan/VirtualMachines/Docker:/home/juan/VirtualMachines/Docker
     environment:
       - TZ=America/Argentina/Buenos_Aires
       - DB_SERVER=webserver_mariadb
@@ -58,8 +59,8 @@ services:
     deploy:
       resources:
         limits:
-          cpus: '0.25'
-          memory: 512M
+          cpus: '1.0'
+          memory: 1G
     ports:
       # - "5080:80"
       - "5443:443"
